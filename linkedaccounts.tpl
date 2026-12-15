@@ -1,3 +1,8 @@
+{if $remoteAuthOutcome && $linkContext != 'linktable'}
+    <div class="alert alert-{$remoteAuthOutcome.severity} remote-auth-outcome" role="alert">
+        <strong>{$remoteAuthOutcome.title}</strong> {$remoteAuthOutcome.message}
+    </div>
+{/if}
 {if ($linkableProviders || $hasLinkedProvidersEnabled) && $linkContext == 'linktable'}
     <table id="tableLinkedAccounts" class="table display data-driven"
            data-ajax-url="{$linkedAccountsUrl}"
